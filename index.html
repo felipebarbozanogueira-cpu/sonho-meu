@@ -359,7 +359,7 @@ function dados(R0){
   if(F?.fail)throw{code:'painel'};
   return o}
 /* ---------- conversa com o servidor (servidor.gs, na conta do Felipe) ---------- */
-const URLS={local:'/api',google:'@SERVIDOR@'},API=/^(127\.|localhost)/.test(location.hostname)?URLS.local:URLS.google;
+const URLS={local:'/api',google:'https://script.google.com/macros/s/AKfycbyBNZprWiOsLjdbrl_NgbzRa4ctGrnoTBt3ZvyL4q6TofDwtMvMBQvTBmyJ3RZT3IUh/exec'},API=/^(127\.|localhost)/.test(location.hostname)?URLS.local:URLS.google;
 let KEY='',PACK=null;
 try{const h=/[#&]k=([\w-]+)/.exec(location.hash);KEY=h?h[1]:localStorage.getItem('chave')||'';if(KEY)localStorage.setItem('chave',KEY)}catch{KEY=(/[#&]k=([\w-]+)/.exec(location.hash)||[])[1]||''}
 /* text/plain evita a consulta prévia do navegador, que o Google Script não responde */
@@ -425,6 +425,11 @@ async function pdf(f,pg,eu){await lib('pdf.min.js');pdfjsLib.GlobalWorkerOptions
 /* cada pendência tem um código próprio, tirado do assunto e do texto */
 const pidDe=(a,t)=>{let h=5381;for(const c of a+'|'+t)h=(h*33^c.charCodeAt(0))>>>0;return'p'+h.toString(36)};
 const ITENS={};let FILA=[];
+/* o que saiu deste telefone fica como "Recebido" até a situação mudar no servidor */
+let MANDEI={};try{MANDEI=JSON.parse(localStorage.getItem('mandei'))||{}}catch{}
+const guardaM=()=>{try{localStorage.setItem('mandei',JSON.stringify(MANDEI))}catch{}};
+const mandou=pid=>{MANDEI[pid]=JSON.stringify(PACK?.srv?.[pid]||0);guardaM();if(PACK)PACK.estado[pid]={e:'recebido'}};
+const junta=p=>{p.srv=p.estado;p.estado={...p.srv};for(const k in MANDEI)if(JSON.stringify(p.srv[k]||0)===MANDEI[k])p.estado[k]={e:'recebido'};else delete MANDEI[k];guardaM();return p};
 const sit=pid=>FILA.some(f=>f.pid===pid)?{e:'fila'}:PACK.estado[pid];
 function resp(a,v){const pid=pidDe(a,v.t),s=sit(pid);ITENS[pid]={a,t:v.t,n:v.n||''};
   const m=s&&{fila:['','Guardado. Vai sozinho quando a internet voltar.'],recebido:['','Recebido. Estou conferindo.'],falta:['falta',s.m||'Faltou uma parte.'],ok:['ok',s.m||'Resolvido. Obrigado!']}[s.e];
@@ -461,11 +466,11 @@ async function sai1(o){const e={a:'recado',id:o.id,pid:o.pid,assunto:o.assunto,p
 async function envia(){const b=$('env'),i=ITENS[P.pid];calaSom();b.disabled=true;b.textContent='Enviando…';erro('');
   const o={id:(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,36),pid:P.pid,assunto:i.a,pend:i.t,texto:$('tx').value.trim(),seg:P.seg,...(P.blob?{buf:await P.blob.arrayBuffer(),mime:P.blob.type}:{})};
   let guardou=0;try{await cx('readwrite',s=>s.put(o));guardou=1}catch{}
-  try{await sai1(o);guardou&&await cx('readwrite',s=>s.delete(o.id)).catch(()=>{});PACK.estado[P.pid]={e:'recebido'};fim('Recebido!','Vou conferir se ficou tudo respondido. Se faltar algo, aparece aqui mesmo.')}
+  try{await sai1(o);guardou&&await cx('readwrite',s=>s.delete(o.id)).catch(()=>{});mandou(P.pid);fim('Recebido!','Vou conferir se ficou tudo respondido. Se faltar algo, aparece aqui mesmo.')}
   catch(e){if(e.code==='chave'||!guardou){b.disabled=false;botao();return erro(e.code==='chave'?falhou(e):'Não foi. Confira a internet e toque em Enviar de novo.')}FILA.push(o);fim('Guardado aqui','A internet falhou. Assim que voltar, eu mando sozinho. Não precisa gravar de novo.')}
   try{localStorage.removeItem('rasc-'+P.pid)}catch{}}
 function fim(t,s){$('cm').innerHTML=`<div class="done">${ic2('feito')}<h2>${esc(t)}</h2><p>${esc(s)}</p></div><button type="button" class="go" data-fecha style="--c:#3fd6b0">Voltar</button>`;P.fim=1}
-let indo=0;async function fila(){if(indo||!KEY)return;indo=1;try{FILA=await cx('readonly',s=>s.getAll());for(const o of[...FILA]){await sai1(o);await cx('readwrite',s=>s.delete(o.id));FILA=FILA.filter(f=>f.id!==o.id);if(PACK){PACK.estado[o.pid]={e:'recebido'};refaz()}}}catch{}indo=0}
+let indo=0;async function fila(){if(indo||!KEY)return;indo=1;try{FILA=await cx('readonly',s=>s.getAll());for(const o of[...FILA]){await sai1(o);await cx('readwrite',s=>s.delete(o.id));FILA=FILA.filter(f=>f.id!==o.id);mandou(o.pid);if(PACK)refaz()}}catch{}indo=0}
 addEventListener('online',fila);setInterval(()=>FILA.length&&fila(),3e4);
 /* telas por cima do mapa: o Voltar do telefone fecha a tela, não o mapa */
 let ABERTA='';
@@ -597,7 +602,7 @@ function swap(){if(!wait||busy||ABERTA||pick>=0||!DADOS[me])return;if(document.a
 setInterval(swap,700);
 async function go(){
   if(reading)return;reading=true;$('when').disabled=true;when(D?'Atualizando…':'Abrindo…');
-  try{PACK=await api({a:'abrir'});try{localStorage.setItem('copia',JSON.stringify(PACK))}catch{}await put();$('msg').textContent='';when('Lido '+stamp(Date.now()))}
+  try{PACK=junta(await api({a:'abrir'}));try{localStorage.setItem('copia',JSON.stringify(PACK))}catch{}await put();$('msg').textContent='';when('Lido '+stamp(Date.now()))}
   catch(e){console.error(e);$('msg').textContent=why(e);when(D?'Leitura anterior':'Tentar de novo');if(e?.code==='chave'){try{localStorage.removeItem('copia')}catch{}}}
   finally{reading=false;last=Date.now();$('when').disabled=false}}
 const vista=w=>{me=w;path=[];wait=1;pick=-1;$('vf').setAttribute('aria-pressed',!her());$('va').setAttribute('aria-pressed',her());swap()};
