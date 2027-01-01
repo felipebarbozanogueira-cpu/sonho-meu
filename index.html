@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aJPtkm6ahIes2xtYeIKpS9Y9+wJJX3xKXlwOgQabVEg='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IkuH9yBE9ApOeL4SmLf2eudfMQqVqpHJFmAxgf/DEHQ='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sonho Meu</title>
 <meta name="robots" content="noindex,nofollow">
@@ -103,12 +103,12 @@ h1{font-size:23px;line-height:1.1;font-weight:700;flex:1}
 /* porta: a senha de 6 números */
 #porta{align-items:center;justify-content:center;text-align:center;overflow-y:auto}#porta form{width:min(100%,380px);padding:24px}#porta svg{width:74px;height:74px;color:#a678ff}#porta h2{font-size:27px;line-height:1.15;margin:10px 0 8px}#porta p{font-size:17px;color:#d5d1e0;margin-bottom:16px}#porta label{display:block;text-align:left;font-size:16px;font-weight:600;margin:12px 4px 6px}#porta input{width:100%;min-height:60px;border-radius:20px;border:2px solid #4b5475;background:#171c2c;color:#fff;font:inherit;font-size:30px;letter-spacing:.42em;text-align:center;padding:0 0 0 .42em}#porta input:focus{outline:0;border-color:#a678ff}#porta .go{width:100%;margin-top:18px}#porta .er{color:#ffc48f;margin:14px 0 0;min-height:24px}#porta small{display:block;margin-top:16px;font-size:15px;color:#b9b4c8}
 #in .ap{display:flex;align-items:center;gap:10px;border-top:1px solid #39415c;padding:10px 0;font-size:16px;line-height:1.25}#in .ap span{flex:1}#in .ap small{display:block;color:#c6c2d3;font-size:14.5px}#in .ap button{min-height:44px;border:1px solid #6a6280;border-radius:22px;padding:0 15px;font-weight:600}
-#test{flex:none;background:#f6f4fb;color:#17131f;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;padding-top:calc(4px + env(safe-area-inset-top))}#test button{min-height:44px;padding:0 14px;border-radius:22px;font-weight:600}#test button[aria-pressed=true]{background:#2a1650;color:#fff}
+#test{flex:none;background:#f6f4fb;color:#17131f;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;padding-top:calc(4px + env(safe-area-inset-top))}#test button{min-height:44px;padding:0 14px;border-radius:22px;font-weight:600}#test button{background:#2a1650;color:#fff}
 #in .s{padding-right:48px}#sky .m .o .t.lg{font-size:max(12px,calc(var(--d)*.125))}
 </style>
 </head>
 <body>
-<div id="test" hidden><span>Teste. Ver como:</span><button type="button" id="vf">Felipe</button><button type="button" id="va">Angelita</button></div>
+<div id="test" hidden><span>Você está vendo a tela da Angelita.</span><button type="button" id="vf">Voltar para a minha</button></div>
 <header><button type="button" id="back" hidden>‹ Voltar</button><h1 id="t">Mapa</h1><button type="button" id="when" aria-live="polite" title="Tocar para ler o Drive de novo">Abrindo…</button></header>
 <div id="msg" role="alert"></div>
 <div id="wrap"><svg id="stars" aria-hidden="true"></svg><main id="sky"></main><section id="card" aria-live="polite" hidden><button type="button" id="shut" aria-label="Fechar">×</button><div id="in"></div></section></div>
@@ -408,15 +408,17 @@ const TIPO=m=>/pdf/.test(m)?['PDF','doc']:/image/.test(m)?['imagem','imagem']:/w
 const kbs=k=>k>=1024?(k/1024).toFixed(k>10240?0:1).replace('.',',')+' MB':k+' KB';
 let ALLD=[];
 function docNo(x,tr){const n=x.v?left(x.v):null,[tp,ic]=TIPO(x.m),sub=n!=null?(n<0?'venceu em '+dmc(x.v):'vale até '+dmc(x.v)):x.s||'';ALLD.push({x,tr});
-  return N(x.t,{doc:x,c:n!=null?(n<0?DUE:n<=14?DUE:OK):CLA,ico:ic,sub,html:`<h2>${esc(x.t)}</h2><p class="s">${esc(tr.join(' › '))}</p><p class="z">${esc([sub,tp,kbs(x.kb)].filter(Boolean).join(' · '))}</p>${x.pd?'<p class="warn">Tem dados ou fotos de pessoas. Confira para quem vai mandar.</p>':''}${x.g?`<a class="go" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${esc(x.id)}/view">Abrir no Drive</a><p class="z">É grande demais para abrir aqui.</p>`:`<div class="two"><button type="button" class="go" data-abre="${esc(x.id)}">Abrir</button><button type="button" class="go zap" data-manda="${esc(x.id)}">${ic2('enviar')}Compartilhar</button></div>`}${x.pid?paraLer(x):''}`})}
+  return N(x.t,{doc:x,c:n!=null?(n<0?DUE:n<=14?DUE:OK):CLA,ico:ic,sub,html:`<h2>${esc(x.t)}</h2><p class="s">${esc(tr.join(' › '))}</p>${x.d?`<p>${esc(x.d)}</p>`:''}<p class="z">${esc([sub,tp,kbs(x.kb)].filter(Boolean).join(' · '))}</p>${x.pd?'<p class="warn">Tem dados ou fotos de pessoas. Confira para quem vai mandar.</p>':''}${x.g?`<a class="go" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${esc(x.id)}/view">Abrir no Drive</a><p class="z">É grande demais para abrir aqui.</p>`:`<div class="two"><button type="button" class="go" data-abre="${esc(x.id)}">Abrir</button><button type="button" class="go zap" data-manda="${esc(x.id)}">${ic2('enviar')}Compartilhar</button></div>`}${x.pid?paraLer(x):''}`})}
 /* "Para ler": rascunho que espera leitura. "Já li" vai como mensagem na conversa do documento, e ele sai da lista de quem leu */
 const euLi=x=>!!x.pid&&conv(x.pid).m.some(m=>m.lido&&m.de===me),porLer=()=>{let n=0;const f=l=>l.forEach(x=>x.kids?f(x.kids):x.pid&&!euLi(x)&&n++);f(PACK.docs);return n};
 function paraLer(x){ITENS[x.pid]={a:'Para ler',t:x.t,n:x.s||'',f:''};const q=x.para==='dois'||!x.para?'para você e '+(her()?'o Felipe':'a Angelita')+' lerem':x.para==='felipe'?'só para o Felipe ler':'para a Angelita ler',n=nova(x.pid);
   return`<p class="z">Rascunho ${q}. Depois sai daqui, e a gente guarda na pasta do projeto.</p><div class="two"><button type="button" class="go b2" data-resp="${x.pid}">${ic2('balao')}${n?'Resposta nova':'Comentar'}</button><button type="button" class="go b2" data-li="${x.pid}">${ic2('feito')}Já li</button></div>`}
 const dmc=s=>day(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});
 const conta=x=>x.kids?x.kids.reduce((s,k)=>s+conta(k),0):1,venc=x=>x.kids?x.kids.reduce((s,k)=>s+venc(k),0):x.v&&left(x.v)<=14&&left(x.v)>=0?1:0;
-function pasta(x,tr){const T=[...tr,x.t],q=conta(x);return N(x.t,{ico:x.ico,c:PRJ,sub:plu(q,'documento','documentos'),html:`<h2>${esc(x.t)}</h2><p>${x.ler?'Rascunhos esperando leitura. Leu? Toque em “Já li”, e ele sai daqui.':x.t==='Certidões'?'A cor laranja mostra o que venceu ou vence em até 14 dias.':'Toque numa folhinha para abrir ou compartilhar.'}</p>`,kids:x.kids.map(k=>k.kids?pasta(k,T):docNo(k,T)),...(x.ler?{tag:x.kids.length,c:ME}:{})})}
-function docsNo(){ALLD=[];const l=PACK.docs.map(g=>g.ler?{...g,kids:g.kids.filter(x=>!euLi(x))}:g).filter(g=>g.kids.length).map(g=>pasta(g,[]));return N('Documentos',{ico:'pasta2',tag:porLer(),sub:plu(ALLD.length,'arquivo','arquivos'),busca:1,html:'<h2>Documentos</h2><p>Entre numa bolinha ou procure pelo nome.</p><input id="q" type="search" autocomplete="off" placeholder="Procurar documento" aria-label="Procurar documento"><div id="res"></div>',kids:l})}
+/* legenda da bolinha: a escrita à mão; na falta, o resumo do edital de mesmo nome; na falta, o que tem dentro */
+const legenda=x=>x.d||D?.editais?.find(e=>e.nome===x.t&&e.resumo)?.resumo||'Aqui tem: '+x.kids.slice(0,4).map(k=>k.t).join('; ')+(x.kids.length>4?' e mais '+(x.kids.length-4):'')+'.';
+function pasta(x,tr){const T=[...tr,x.t],q=conta(x);return N(x.t,{ico:x.ico,c:PRJ,sub:plu(q,'documento','documentos'),html:`<h2>${esc(x.t)}</h2><p>${esc(x.ler?'Rascunhos que precisam da sua leitura antes de seguir para o edital. Leu? Toque em “Já li”, e ele sai daqui.':legenda(x))}</p>`,kids:x.kids.map(k=>k.kids?pasta(k,T):docNo(k,T)),...(x.ler?{tag:x.kids.length,c:ME}:{})})}
+function docsNo(){ALLD=[];const l=PACK.docs.map(g=>g.ler?{...g,kids:g.kids.filter(x=>!euLi(x))}:g).filter(g=>g.kids.length).map(g=>pasta(g,[]));return N('Documentos',{ico:'pasta2',tag:porLer(),sub:plu(ALLD.length,'arquivo','arquivos'),busca:1,html:'<h2>Documentos</h2><p>Os papéis da Fundação, separados por assunto. Entre numa bolinha ou procure pelo nome.</p><input id="q" type="search" autocomplete="off" placeholder="Procurar documento" aria-label="Procurar documento"><div id="res"></div>',kids:l})}
 const semA=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;const w=semA(e.target.value).split(/\s+/).filter(Boolean),r=w.length?ALLD.filter(({x,tr})=>{const s=semA([...tr,x.t,x.s||''].join(' '));return w.every(p=>s.includes(p))}).slice(0,12):[];
   $('res').innerHTML=r.map(({x,tr})=>`<button type="button" data-abre="${esc(x.id)}">${esc(x.t)}<small>${esc([tr.join(' › '),x.s].filter(Boolean).join(' · '))}</small></button>`).join('')||(w.length?'<p class="z">Não achei. Tente outra palavra.</p>':'')});
@@ -649,7 +651,7 @@ function tree(){
   const ed=N('Editais',{ico:'Editais',tag:mine(D.editais),sub:D.editais.length+' no total',spiral:1,html:'<h2>Editais</h2><p>Quanto mais perto do meio, antes vence. Borda tracejada: ainda é só ideia.</p>',
     kids:[...dated.map(item),grp('Esperando',f('espera'),ANG,'Prazos','Agora não depende da gente.'),grp('Já escolhidos',f('ganho'),OK,'Encerrados','Fomos escolhidos. Falta a papelada.')].filter(Boolean)});
   const cnt=k=>all.reduce((n,x)=>n+x[k].length,0);
-  const pe=N('Pendências',{ico:'Com você',c:PRJ,tag:cnt(mk()),sub:novas()?plu(novas(),'resposta nova','respostas novas'):'de cada um',html:'<h2>Pendências</h2><p>Toque em uma das bolinhas para ler.</p>',kids:[...[...LISTS(),...(her()?[]:[['nos','Com o Claude',CLA,'O que está comigo.']])].filter(([k])=>k==='felipe'||cnt(k)).map(([k,n,c,t])=>N(n,{c,ico:k==='nos'?'Com o Claude':'Com você',tag:k===mk()?cnt(k):0,sub:k===mk()?'':plu(cnt(k),'pendência','pendências'),
+  const pe=N('Pendências',{ico:'Com você',c:PRJ,tag:cnt(mk()),sub:novas()?plu(novas(),'resposta nova','respostas novas'):'de cada um',html:'<h2>Pendências</h2><p>O que falta responder ou decidir, separado por pessoa. Cada uma abre uma conversa e sai da lista quando se resolve.</p>',kids:[...[...LISTS(),...(her()?[]:[['nos','Com o Claude',CLA,'O que está comigo.']])].filter(([k])=>k==='felipe'||cnt(k)).map(([k,n,c,t])=>N(n,{c,ico:k==='nos'?'Com o Claude':'Com você',tag:k===mk()?cnt(k):0,sub:k===mk()?'':plu(cnt(k),'pendência','pendências'),
     html:`<h2>${n}</h2><p class="s" style="margin-top:3px">${t}</p>${all.filter(x=>x[k].length).sort(byDate).map(x=>`<h3>${esc(x.nome)}${x.prazo?`<span class="${near(x)?'due':''}">${inD(left(x.prazo))}</span>`:''}</h3>${li(x[k],pode(k)&&x.nome,k)}`).join('')||'<p>Nada por aqui agora.</p>'}`})),...[['Outras conversas','soltas',PRJ,'Mensagens','Conversas abertas de pendências que mudaram de lugar.'],['Resolvidas','fechadas',OK,'Encerrados','As conversas ficam guardadas aqui.']].filter(([,k])=>D[k].length).map(([n,k,c,ico,t])=>N(n,{c,ico,sub:plu(D[k].length,'conversa','conversas'),html:`<h2>${n}</h2><p class="s" style="margin-top:3px">${t}</p><ul>${D[k].map(pendC).join('')}</ul>`}))]});
   const dt=[...D.editais.filter(x=>x.prazo&&x.fase!=='espera').map(x=>({d:x.prazo,n:x.nome,s:(x.aprox?'nossa meta':'prazo do edital')+(x.hora?', até '+x.hora:'')})),...D.datas.map(x=>({d:x.d,n:x.nome,s:x.nota}))].filter(x=>left(x.d)>=0).sort((a,b)=>a.d.localeCompare(b.d));
   const pr=N('Prazos',{ico:'Prazos',c:dt.length&&left(dt[0].d)<=14?DUE:PRJ,sub:'todas as datas',html:`<h2 style="margin-bottom:12px">Prazos</h2>${dt.map(x=>{const n=left(x.d);return`<div class="row"><b${n<=14?` style="color:${DUE}"`:''}>${n===0?'<small style="margin:0">hoje</small>':n+`<small>${n===1?'dia':'dias'}</small>`}</b><span>${esc(x.n)}<small>${dm(x.d)}, ${esc(x.s)}</small></span></div>`}).join('')}`});
@@ -663,7 +665,7 @@ function tree(){
 /* conversa solta, para o que não é de nenhuma pendência: nunca fecha */
 function falar(){const p=GERAL();ITENS[p]={a:'Conversa com o Claude',t:her()?'Conversa da Angelita':'Conversa do Felipe',n:'',f:'',geral:1};return N('Conversar',{ico:'balao',c:ME,sub:nova(p)?'resposta nova':'mande foto ou arquivo',fala:p,html:''})}
 /* quem já entrou; o Felipe pode tirar um aparelho perdido */
-const aparelhos=()=>!PACK.aparelhos?'':`<h3>Aparelhos que entram aqui</h3>${PACK.erros?`<p class="warn">${plu(PACK.erros,'senha errada digitada','senhas erradas digitadas')} desde a última entrada certa.</p>`:''}${PACK.aparelhos.map(a=>`<div class="ap"><span>${esc(NOME[a.q])}: ${esc(a.n)}${a.eu?' (este)':''}<small>entrou em ${new Date(a.d).toLocaleDateString('pt-BR')} · usado em ${new Date(a.u).toLocaleDateString('pt-BR')}</small></span>${a.eu?'':`<button type="button" data-tira="${esc(a.id)}">Tirar</button>`}</div>`).join('')}<p class="z">Não conhece algum? Tire e me avise.</p>`;
+const aparelhos=()=>!PACK.aparelhos?'':`<button type="button" class="go b2" id="va">Ver a tela da Angelita</button><h3>Aparelhos que entram aqui</h3>${PACK.erros?`<p class="warn">${plu(PACK.erros,'senha errada digitada','senhas erradas digitadas')} desde a última entrada certa.</p>`:''}${PACK.aparelhos.map(a=>`<div class="ap"><span>${esc(NOME[a.q])}: ${esc(a.n)}${a.eu?' (este)':''}<small>entrou em ${new Date(a.d).toLocaleDateString('pt-BR')} · usado em ${new Date(a.u).toLocaleDateString('pt-BR')}</small></span>${a.eu?'':`<button type="button" data-tira="${esc(a.id)}">Tirar</button>`}</div>`).join('')}<p class="z">Não conhece algum? Tire e me avise.</p>`;
 /* posições: começa numa volta (ou espiral, nos editais) e afasta o que encostar */
 function place(n,W,H){
   const k0=Math.min(1.25,Math.min(W/393,H/390)),wide=W>620,m=n.kids.length;let best=null;
@@ -757,7 +759,7 @@ const why=e=>WHY[e?.code]||'Não consegui atualizar agora. Confira a internet e 
 const DADOS={};
 async function put(){
   const d=PACK.quem==='felipe'?await load(true):null;DADOS.angelita=dadosDela(PACK.anda);if(d)DADOS.felipe=dados(d);
-  if(PACK.quem==='angelita')me='angelita';$('test').hidden=PACK.quem!=='felipe';
+  if(PACK.quem==='angelita')me='angelita';$('test').hidden=PACK.quem!=='felipe'||!her();
   const j=JSON.stringify([DADOS,PACK.docs,PACK.conversas,PACK.aparelhos]);if(j===RAWD)return;RAWD=j;wait=1;swap()}
 function swap(){if(!wait||busy||ABERTA||pick===99||!DADOS[me])return;if(pick>=0){wait=null;return refaz()}if(document.activeElement?.id==='q'&&$('q').value)return;wait=null;D=limpo(DADOS[me]);const names=path.slice(1).map(k=>k.name);ROOT=tree();path=[ROOT];for(const n of names){const k=cur().kids.find(k=>k.name===n&&k.kids);if(!k)break;path.push(k)}show()}
 setInterval(swap,700);
@@ -766,8 +768,8 @@ async function go(){
   try{PACK=await api({a:'abrir'});PACK.conversas||={};LS.set('copia',PACK);await put();$('msg').textContent='';when('Lido '+stamp(Date.now()))}
   catch(e){console.error(e);$('msg').textContent=why(e);when(D?'Leitura anterior':'Tentar de novo');if(e?.code==='chave')LS.tira('copia')}
   finally{reading=false;last=Date.now();$('when').disabled=false}}
-const vista=w=>{me=w;path=[];wait=1;pick=-1;$('vf').setAttribute('aria-pressed',!her());$('va').setAttribute('aria-pressed',her());swap()};
-$('vf').addEventListener('click',()=>vista('felipe'));$('va').addEventListener('click',()=>vista('angelita'));$('vf').setAttribute('aria-pressed','true');$('va').setAttribute('aria-pressed','false');
+const vista=w=>{me=w;path=[];wait=1;pick=-1;$('test').hidden=!her();swap()};
+$('vf').addEventListener('click',()=>vista('felipe'));document.addEventListener('click',e=>{if(e.target.closest('#va'))vista('angelita')});
 $('when').addEventListener('click',go);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>6e4&&KEY)go()});
 setInterval(()=>{if(!document.hidden&&KEY&&Date.now()-last>=12e4)go()},2e4);
