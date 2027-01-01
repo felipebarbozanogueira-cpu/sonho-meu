@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IkuH9yBE9ApOeL4SmLf2eudfMQqVqpHJFmAxgf/DEHQ='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rp2x05YpemhmejPN8+E0W4d/dAzvmCCP+3XV1+Ck1x0='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sonho Meu</title>
 <meta name="robots" content="noindex,nofollow">
@@ -112,7 +112,7 @@ h1{font-size:23px;line-height:1.1;font-weight:700;flex:1}
 <header><button type="button" id="back" hidden>‹ Voltar</button><h1 id="t">Mapa</h1><button type="button" id="when" aria-live="polite" title="Tocar para ler o Drive de novo">Abrindo…</button></header>
 <div id="msg" role="alert"></div>
 <div id="wrap"><svg id="stars" aria-hidden="true"></svg><main id="sky"></main><section id="card" aria-live="polite" hidden><button type="button" id="shut" aria-label="Fechar">×</button><div id="in"></div></section></div>
-<div id="comp" class="full" role="dialog" aria-label="Conversa" hidden><div class="bar"><button type="button" data-fecha>‹ Voltar</button><b id="ca"></b></div><div id="cp"></div><main id="cm" aria-live="polite"></main><p id="ce" role="alert" hidden></p><div id="an" hidden></div><div id="mn" hidden></div><div id="cx"></div><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="ffot" accept="image/*,video/*" multiple hidden><input type="file" id="farq" multiple hidden></div>
+<div id="comp" class="full" role="dialog" aria-label="Conversa" hidden><div class="bar"><button type="button" data-fecha>‹ Voltar</button><b id="ca"></b></div><div id="cp"></div><main id="cm" aria-live="polite"></main><p id="ce" role="alert" hidden></p><div id="an" hidden></div><div id="mn" hidden></div><div id="cx"></div><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="ffot" accept="image/*,video/*" multiple hidden><input type="file" id="farq" multiple hidden><input type="file" id="ftud" multiple hidden></div>
 <div id="porta" class="full" role="dialog" aria-label="Entrar" hidden></div>
 <div id="vis" class="full" role="dialog" aria-label="Documento" hidden><div class="bar"><button type="button" data-fecha>‹ Voltar</button><b id="vt"></b><button type="button" class="sh" id="vs"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,104V216H48V104Z" opacity="0.2"/><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg>Enviar</button></div><main><div id="pg"></div></main></div>
 <script>
@@ -536,6 +536,8 @@ const solta=()=>{const g=GUARDA[P.pid];if(g){delete g.blob;delete g.seg}};
 const PED=3e6,MAXARQ=8e7,RUIM=/\.(exe|msi|bat|cmd|com|scr|pif|ps1|vbs|vbe|js|jse|wsf|jar|apk|lnk|reg|hta|dll|url)$/i;
 const EXT={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',heic:'image/heic',webp:'image/webp',mp4:'video/mp4',mov:'video/quicktime',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',opus:'audio/ogg',txt:'text/plain',csv:'text/csv',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',doc:'application/msword',xls:'application/vnd.ms-excel'};
 const tipoDe=f=>(f.type||EXT[(f.name||'').split('.').pop().toLowerCase()]||'application/octet-stream').split(';')[0];
+/* iPhone e computador já abrem a escolha deles (fototeca, câmera e arquivos) em qualquer botão: lá o + abre direto. Só o Android separa os três */
+const UMSO=!/Android/.test(navigator.userAgent);
 function menu(a){const m=$('mn');m.hidden=!a;$('mais')?.setAttribute('aria-expanded',!!a);if(a&&!m.innerHTML)m.innerHTML=[['fcam','camera','Câmera'],['ffot','imagem','Galeria'],['farq','pasta2','Arquivo']].map(([i,c,n])=>`<button type="button" data-pega="${i}">${ic2(c)}${n}</button>`).join('')}
 /* foto grande fica menor antes de sair, sem perder a leitura de um papel fotografado; em "Arquivo" vai o original */
 async function menor(f){let b,w,h;try{b=await createImageBitmap(f,{imageOrientation:'from-image'});w=b.width;h=b.height}catch{b=new Image;b.src=URL.createObjectURL(f);await b.decode();w=b.naturalWidth;h=b.naturalHeight}
@@ -616,7 +618,7 @@ const volta=()=>{if(history.state?.tela)history.back();else fechaTela()};
 function refaz(){if(!path.length)return;const nm=path.slice(1).map(k=>k.name),pk=pick>=0&&pick<99?cur().kids[pick]?.name:null,y=$('in').scrollTop;D=limpo(DADOS[me]);ROOT=tree();path=[ROOT];for(const n of nm){const k=cur().kids.find(k=>k.name===n&&k.kids);if(!k)break;path.push(k)}show();if(pk){const i=cur().kids.findIndex(k=>k.name===pk);if(i>=0){tap(i);$('in').scrollTop=y}}}
 document.addEventListener('click',e=>{const t=e.target,c=q=>t.closest(q);let b;
   if(b=c('[data-resp]'))abreResp(b.dataset.resp);else if(b=c('[data-abre]'))abreDoc(b.dataset.abre);else if(b=c('[data-manda]'))compartilha(b);
-  else if(b=c('[data-som]'))ouve(b.dataset.som);else if(c('#bt'))envia();else if(c('#mais'))menu($('mn').hidden);else if(b=c('[data-pega]'))$(b.dataset.pega).click();else if(b=c('[data-fora]')){P.anx.splice(+b.dataset.fora,1);anexos();botao()}else if(b=c('[data-anx]'))abreAnx(b.dataset.anx);
+  else if(b=c('[data-som]'))ouve(b.dataset.som);else if(c('#bt'))envia();else if(c('#mais')){if(UMSO)$('ftud').click();else menu($('mn').hidden)}else if(b=c('[data-pega]'))$(b.dataset.pega).click();else if(b=c('[data-fora]')){P.anx.splice(+b.dataset.fora,1);anexos();botao()}else if(b=c('[data-anx]'))abreAnx(b.dataset.anx);
   else if(b=c('[data-li]')){const p=b.dataset.li;b.disabled=true;manda1(p,'Já li.',null,0,null,1).catch(()=>{});b.textContent='Anotado';setTimeout(()=>{if(!ABERTA)refaz()},500)}
   else if(b=c('[data-tira]')){if(b.dataset.ok){b.disabled=true;api({a:'tirar',id:b.dataset.tira}).then(r=>{PACK.aparelhos=r.aparelhos;b.closest('.ap').remove()}).catch(()=>{b.disabled=false;b.textContent='Não deu. Tente de novo'})}else{b.dataset.ok=1;b.textContent='Tirar mesmo?'}}
   else if(c('#pr'))gv?.fim('envia');else if(c('#lx')){if(gv)gv.fim('apaga');else{calaSom();P.blob=null;solta();barra()}}
@@ -624,7 +626,7 @@ document.addEventListener('click',e=>{const t=e.target,c=q=>t.closest(q);let b;
   else if(c('#ra')){P.reabre=1;barra();$('tx').focus()}
   else if(c('[data-fecha]'))volta();else if(c('#vs'))VISTO&&manda(VISTO)});
 document.addEventListener('input',e=>{if(e.target.id==='tx'){botao();LS.set('rasc-'+P.pid,e.target.value)}});
-for(const i of['fcam','ffot','farq'])$(i).addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';if(l.length)junta(l,i!=='farq')});
+for(const i of['fcam','ffot','farq','ftud'])$(i).addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';if(l.length)junta(l,i!=='farq')});
 document.addEventListener('paste',e=>{if(ABERTA==='comp'&&$('tx')&&e.clipboardData?.files.length){e.preventDefault();junta([...e.clipboardData.files],true)}});
 document.addEventListener('mousedown',e=>{if(e.target.closest('#bt'))e.preventDefault()});
 /* no computador, Enter envia; no telefone, pula linha */
